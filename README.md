@@ -9,7 +9,7 @@ Projet réalisé dans le cadre du module DevOps (ESPRIT, UP ASI, 2026-2027).
 
 - backend/ : Spring Boot 4.1 (Java 21, Maven wrapper)
 - frontend/ : interface utilisateur
-- Dockerfile : image du backend (eclipse-temurin:21-jre)
+- Dockerfile : image du backend (eclipse-temurin:21-jre-alpine)
 - Jenkinsfile : pipeline CI/CD
 
 ## Prérequis (VM Ubuntu)

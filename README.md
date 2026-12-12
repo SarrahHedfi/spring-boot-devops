@@ -41,3 +41,25 @@ Script Path Jenkinsfile), puis cliquer sur Build Now.
 ## Auteure
 
 Sarrah Hedfi, ESPRIT, UP ASI.
+
+---
+
+## Déploiement Kubernetes (minikube)
+
+Les manifestes sont dans le dossier `k8s/` (namespace `devops`) :
+
+| Dossier | Contenu |
+| --- | --- |
+| `k8s/namespace.yaml` | Namespace devops |
+| `k8s/mysql/` | Secret, PV/PVC, Deployment et Service ClusterIP de MySQL |
+| `k8s/backend/` | ConfigMap, Deployment et Service NodePort 30081 de Spring Boot |
+| `k8s/frontend/` | Deployment et Service NodePort 30080 d'Angular (nginx) |
+
+Déploiement :
+
+    kubectl apply -f k8s/namespace.yaml
+    kubectl apply -f k8s/mysql/
+    kubectl apply -f k8s/backend/backend-configmap.yaml -f k8s/backend/backend-deployment.yaml -f k8s/backend/backend-service.yaml
+    kubectl apply -f k8s/frontend/frontend-deployment.yaml -f k8s/frontend/frontend-service.yaml
+
+Application : http://192.168.49.2:30080 (frontend) et http://192.168.49.2:30081/projet/all (API).
